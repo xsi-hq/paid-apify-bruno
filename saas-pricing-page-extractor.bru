@@ -1,0 +1,32 @@
+meta {
+  name: SaaS Pricing Page Extractor: Plans, Prices & Limits to JSON
+  type: http
+  seq: 17
+}
+
+post {
+  url: https://api.apify.com/v2/acts/xsi~saas-pricing-page-extractor/run-sync-get-dataset-items?maxTotalChargeUsd=1&timeout=300
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "urls": [
+      "https://www.getharvest.com/pricing"
+    ],
+    "discover": true
+  }
+}
+
+docs {
+  Runs the paid Apify Actor xsi/saas-pricing-page-extractor (https://apify.com/xsi/saas-pricing-page-extractor).
+  The buyer uses their own Apify token (APIFY_TOKEN) and pays on Apify.
+  No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of the run.
+  Public site: https://xsi-ai.com
+  Examples: https://github.com/xsi-hq/paid-apify-examples
+}

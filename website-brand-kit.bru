@@ -1,0 +1,31 @@
+meta {
+  name: Website Brand Kit: Logo, Colors, Fonts & Socials
+  type: http
+  seq: 21
+}
+
+post {
+  url: https://api.apify.com/v2/acts/xsi~website-brand-kit/run-sync-get-dataset-items?maxTotalChargeUsd=1&timeout=300
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "urls": [
+      "stripe.com"
+    ]
+  }
+}
+
+docs {
+  Runs the paid Apify Actor xsi/website-brand-kit (https://apify.com/xsi/website-brand-kit).
+  The buyer uses their own Apify token (APIFY_TOKEN) and pays on Apify.
+  No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of the run.
+  Public site: https://xsi-ai.com
+  Examples: https://github.com/xsi-hq/paid-apify-examples
+}

@@ -1,0 +1,32 @@
+meta {
+  name: OpenAPI Spec Finder & Breaking-Change Diff + Agent Tools
+  type: http
+  seq: 15
+}
+
+post {
+  url: https://api.apify.com/v2/acts/xsi~openapi-spec-finder-diff/run-sync-get-dataset-items?maxTotalChargeUsd=1&timeout=300
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "mode": "compare",
+    "baseSpec": "https://raw.githubusercontent.com/swagger-api/swagger-petstore/swagger-petstore-v3-1.0.3/src/main/resources/openapi.yaml",
+    "headSpec": "https://raw.githubusercontent.com/swagger-api/swagger-petstore/swagger-petstore-v3-1.0.29/src/main/resources/openapi.yaml",
+    "strict": true
+  }
+}
+
+docs {
+  Runs the paid Apify Actor xsi/openapi-spec-finder-diff (https://apify.com/xsi/openapi-spec-finder-diff).
+  The buyer uses their own Apify token (APIFY_TOKEN) and pays on Apify.
+  No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of the run.
+  Public site: https://xsi-ai.com
+  Examples: https://github.com/xsi-hq/paid-apify-examples
+}

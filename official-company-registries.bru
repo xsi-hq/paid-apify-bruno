@@ -1,0 +1,31 @@
+meta {
+  name: Official Company Registries: France SIRENE + GLEIF LEI
+  type: http
+  seq: 14
+}
+
+post {
+  url: https://api.apify.com/v2/acts/xsi~official-company-registries/run-sync-get-dataset-items?maxTotalChargeUsd=1&timeout=300
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "queries": [
+      "130025265"
+    ]
+  }
+}
+
+docs {
+  Runs the paid Apify Actor xsi/official-company-registries (https://apify.com/xsi/official-company-registries).
+  The buyer uses their own Apify token (APIFY_TOKEN) and pays on Apify.
+  No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of the run.
+  Public site: https://xsi-ai.com
+  Examples: https://github.com/xsi-hq/paid-apify-examples
+}

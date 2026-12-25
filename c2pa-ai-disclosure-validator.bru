@@ -1,0 +1,31 @@
+meta {
+  name: C2PA & AI Disclosure Validator: Credentials, IPTC, Diff
+  type: http
+  seq: 6
+}
+
+post {
+  url: https://api.apify.com/v2/acts/xsi~c2pa-ai-disclosure-validator/run-sync-get-dataset-items?maxTotalChargeUsd=1&timeout=300
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "urls": [
+      "https://example.com"
+    ]
+  }
+}
+
+docs {
+  Runs the paid Apify Actor xsi/c2pa-ai-disclosure-validator (https://apify.com/xsi/c2pa-ai-disclosure-validator).
+  The buyer uses their own Apify token (APIFY_TOKEN) and pays on Apify.
+  No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of the run.
+  Public site: https://xsi-ai.com
+  Examples: https://github.com/xsi-hq/paid-apify-examples
+}

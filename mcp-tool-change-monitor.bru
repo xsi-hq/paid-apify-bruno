@@ -1,0 +1,32 @@
+meta {
+  name: MCP Tool Change & Agent Skills Security Monitor
+  type: http
+  seq: 12
+}
+
+post {
+  url: https://api.apify.com/v2/acts/xsi~mcp-tool-change-monitor/run-sync-get-dataset-items?maxTotalChargeUsd=1&timeout=300
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "mode": "skills",
+    "skillUrls": [
+      "https://github.com/anthropics/skills/tree/main/skills/pdf"
+    ]
+  }
+}
+
+docs {
+  Runs the paid Apify Actor xsi/mcp-tool-change-monitor (https://apify.com/xsi/mcp-tool-change-monitor).
+  The buyer uses their own Apify token (APIFY_TOKEN) and pays on Apify.
+  No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of the run.
+  Public site: https://xsi-ai.com
+  Examples: https://github.com/xsi-hq/paid-apify-examples
+}

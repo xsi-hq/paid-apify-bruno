@@ -1,0 +1,35 @@
+meta {
+  name: Career Site Jobs API: Company Job Postings Feed
+  type: http
+  seq: 5
+}
+
+post {
+  url: https://api.apify.com/v2/acts/xsi~ats-jobs-api/run-sync-get-dataset-items?maxTotalChargeUsd=1&timeout=300
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "companies": [
+      "greenhouse:anthropic"
+    ],
+    "keywords": [
+      "engineer"
+    ],
+    "maxJobsPerCompany": 10
+  }
+}
+
+docs {
+  Runs the paid Apify Actor xsi/ats-jobs-api (https://apify.com/xsi/ats-jobs-api).
+  The buyer uses their own Apify token (APIFY_TOKEN) and pays on Apify.
+  No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of the run.
+  Public site: https://xsi-ai.com
+  Examples: https://github.com/xsi-hq/paid-apify-examples
+}

@@ -1,0 +1,31 @@
+meta {
+  name: OAuth Protected Resource Validator for MCP (RFC 9728)
+  type: http
+  seq: 13
+}
+
+post {
+  url: https://api.apify.com/v2/acts/xsi~oauth-protected-resource-validator/run-sync-get-dataset-items?maxTotalChargeUsd=1&timeout=300
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "domains": [
+      "api.supabase.com"
+    ]
+  }
+}
+
+docs {
+  Runs the paid Apify Actor xsi/oauth-protected-resource-validator (https://apify.com/xsi/oauth-protected-resource-validator).
+  The buyer uses their own Apify token (APIFY_TOKEN) and pays on Apify.
+  No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of the run.
+  Public site: https://xsi-ai.com
+  Examples: https://github.com/xsi-hq/paid-apify-examples
+}

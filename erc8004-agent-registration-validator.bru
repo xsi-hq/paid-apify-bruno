@@ -1,0 +1,31 @@
+meta {
+  name: ERC-8004 Agent Registration Validator
+  type: http
+  seq: 8
+}
+
+post {
+  url: https://api.apify.com/v2/acts/xsi~erc8004-agent-registration-validator/run-sync-get-dataset-items?maxTotalChargeUsd=1&timeout=300
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "domains": [
+      "onchainagentintel.io"
+    ]
+  }
+}
+
+docs {
+  Runs the paid Apify Actor xsi/erc8004-agent-registration-validator (https://apify.com/xsi/erc8004-agent-registration-validator).
+  The buyer uses their own Apify token (APIFY_TOKEN) and pays on Apify.
+  No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of the run.
+  Public site: https://xsi-ai.com
+  Examples: https://github.com/xsi-hq/paid-apify-examples
+}

@@ -1,0 +1,31 @@
+meta {
+  name: MCP Server Card Validator: .well-known/mcp.json QA
+  type: http
+  seq: 11
+}
+
+post {
+  url: https://api.apify.com/v2/acts/xsi~mcp-server-card-validator/run-sync-get-dataset-items?maxTotalChargeUsd=1&timeout=300
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "domains": [
+      "supabase.com"
+    ]
+  }
+}
+
+docs {
+  Runs the paid Apify Actor xsi/mcp-server-card-validator (https://apify.com/xsi/mcp-server-card-validator).
+  The buyer uses their own Apify token (APIFY_TOKEN) and pays on Apify.
+  No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of the run.
+  Public site: https://xsi-ai.com
+  Examples: https://github.com/xsi-hq/paid-apify-examples
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Web Bot Auth Monitor: JWKS, Agent Card, Key Health
+  type: http
+  seq: 20
+}
+
+post {
+  url: https://api.apify.com/v2/acts/xsi~web-bot-auth-identity-monitor/run-sync-get-dataset-items?maxTotalChargeUsd=1&timeout=300
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "domains": [
+      "cloudflare.com"
+    ]
+  }
+}
+
+docs {
+  Runs the paid Apify Actor xsi/web-bot-auth-identity-monitor (https://apify.com/xsi/web-bot-auth-identity-monitor).
+  The buyer uses their own Apify token (APIFY_TOKEN) and pays on Apify.
+  No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of the run.
+  Public site: https://xsi-ai.com
+  Examples: https://github.com/xsi-hq/paid-apify-examples
+}

@@ -1,0 +1,32 @@
+meta {
+  name: Sitemap URL Extractor: All URLs, Lastmod & Status
+  type: http
+  seq: 18
+}
+
+post {
+  url: https://api.apify.com/v2/acts/xsi~sitemap-url-extractor/run-sync-get-dataset-items?maxTotalChargeUsd=1&timeout=300
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "urls": [
+      "docs.apify.com"
+    ],
+    "maxUrlsPerSite": 5000
+  }
+}
+
+docs {
+  Runs the paid Apify Actor xsi/sitemap-url-extractor (https://apify.com/xsi/sitemap-url-extractor).
+  The buyer uses their own Apify token (APIFY_TOKEN) and pays on Apify.
+  No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of the run.
+  Public site: https://xsi-ai.com
+  Examples: https://github.com/xsi-hq/paid-apify-examples
+}

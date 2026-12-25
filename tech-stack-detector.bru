@@ -1,0 +1,33 @@
+meta {
+  name: Tech Stack Detector: BuiltWith & Wappalyzer Alternative
+  type: http
+  seq: 19
+}
+
+post {
+  url: https://api.apify.com/v2/acts/xsi~tech-stack-detector/run-sync-get-dataset-items?maxTotalChargeUsd=1&timeout=300
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "urls": [
+      "wordpress.org"
+    ],
+    "checkDns": true,
+    "minConfidence": 50
+  }
+}
+
+docs {
+  Runs the paid Apify Actor xsi/tech-stack-detector (https://apify.com/xsi/tech-stack-detector).
+  The buyer uses their own Apify token (APIFY_TOKEN) and pays on Apify.
+  No Base USDC wallet is required. maxTotalChargeUsd=1 caps the charge of the run.
+  Public site: https://xsi-ai.com
+  Examples: https://github.com/xsi-hq/paid-apify-examples
+}
